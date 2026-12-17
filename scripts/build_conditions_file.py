@@ -1,10 +1,11 @@
-import secrets
-from pathlib import Path
 import argparse
 import csv
+import random
+import secrets
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
-import random
 
 PARTICIPANT = "mp"
 
@@ -68,7 +69,6 @@ def save_conditions(conditions: pd.DataFrame, path: Path) -> None:
 
 def main(audio_dir: Path, output_path: Path, n_sessions: int ,participant: str, seed: int) -> None:
     audio_list = list_audio_files(audio_dir)
-    breakpoint()
     conditions = build_conditions(audio_list, participant=participant,n_sessions=n_sessions, seed=seed)
     save_conditions(conditions, Path(conditions_file))
 
